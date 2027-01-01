@@ -54,6 +54,29 @@ Access Grafana by navigating to [http://localhost:3000](http://localhost:3000).
 
 **Note:** Data will take a few minutes to trickle in.
 
+### Nix
+
+Run the exporter with the flake package:
+```sh
+export NEXTDNS_PROFILE=<profile_id>
+export NEXTDNS_API_KEY=<api_key>
+nix run github:raylas/nextdns-exporter
+```
+
+### NixOS
+
+Add the flake as an input and import `nixosModules.default`:
+```nix
+services.nextdns-exporter = {
+  enable = true;
+  profile = "<profile_id>";
+  apiKeyFile = "/run/secrets/nextdns-api-key";
+  port = 9948; # Optional.
+};
+```
+
+**Note:** The module does not open the firewall port.
+
 ## Dashboard
 
 A basic Grafana dashboard is found [here](/grafana/dashboards/nextdns.json).
